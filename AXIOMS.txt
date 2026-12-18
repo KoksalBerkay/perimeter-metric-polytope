@@ -1,0 +1,20 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'PerimeterMetric.box_iff_four_corners' does not depend on any axioms
+'PerimeterMetric.double_width_sum' depends on axioms: [propext]
+'PerimeterMetric.center_slack' depends on axioms: [propext]
+'PerimeterMetric.three_amgm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerimeterMetric.max_box_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerimeterMetric.unique_max_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerimeterMetric.unit_cube_attains' depends on axioms: [propext]
+'PerimeterMetric.point_list_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerimeterMetric.point_palette_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerimeterMetric.cell_palette_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerimeterMetric.corner_facet_violation' depends on axioms: [propext]
+'PerimeterMetric.centered_widening_depth' depends on axioms: [propext]
+'PerimeterMetric.corner_pair_gap' depends on axioms: [propext]
+'PerimeterMetric.corner_regions_disjoint' depends on axioms: [propext]
+'PerimeterMetric.best_widening_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PerimeterMetric.inverse_square_cross' depends on axioms: [propext]
+'PerimeterMetric.reciprocal_square_step' depends on axioms: [propext]
+'PerimeterMetric.recurrence_certificate' depends on axioms: [propext, Quot.sound]
+18 transitive audit entries checked; only standard axioms.

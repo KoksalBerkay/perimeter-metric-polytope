@@ -1,0 +1,543 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,hmargin=1.35in,vmargin=1.15in,headsep=14pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\MET}{\operatorname{MET}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\F}{\mathcal F}
+
+\title[Volume of the perimeter metric polytope]{Volume of the Perimeter-Bounded Metric Polytope}
+\author{K\"oksal Berkay Denkta\c{s}}
+\thanks{ORCID: \href{https://orcid.org/0009-0008-9261-1007}{0009-0008-9261-1007}.}
+\date{18 December 2026}
+\subjclass[2020]{Primary 52B11; Secondary 52A38, 52B20}
+\keywords{metric polytope, volume, differential entropy, local lemma, lattice points}
+\hypersetup{pdftitle={Volume of the Perimeter-Bounded Metric Polytope},
+  pdfauthor={K\"oksal Berkay Denkta\c{s}}}
+
+\begin{document}
+
+\begin{abstract}
+Let \(\MET_n\) be the polytope of distances on \(n\) labeled
+points satisfying every triangle inequality and with every
+triangle perimeter at most \(2\). I show that its volume is
+\(3^{-\binom n2}\exp(\Theta(n^{3/2}))\). In particular, the
+exponential rate is exactly \(\log 3\). A symmetric enlargement
+of the largest coordinate box gives a lower bound of \(2/9\)
+for the normalized \(n^{3/2}\)-scale correction. I also determine
+the corresponding exponential rate for integer distances:
+with labels \(0,\ldots,Q\) and perimeter at most \(2Q\), the
+number of feasible labelings has \(\binom n2\)-th root tending
+to \(\lfloor Q/3\rfloor+1\) for each fixed \(Q\).
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A distance table on \(n\) labeled points has one entry for every
+unordered pair. If each entry can be chosen freely in \([0,1]\),
+the tables fill a cube of volume one. Requiring the entries to
+be distances cuts away part of this cube: in any triangle, the
+longest side cannot exceed the sum of the other two. Requiring
+each triangle to have perimeter at most \(2\) cuts away still
+more. I estimate the volume that remains as the number of
+points grows.
+
+Write \(E_n=\binom{[n]}2\), \(N_n=|E_n|=\binom n2\), and use
+\(x_{ij}=x_{ji}\) for the coordinate indexed by \(\{i,j\}\).
+For \(n\ge3\), let \(\MET_n\subset[0,1]^{E_n}\) be the set
+defined on each triple by all three triangle inequalities
+and the additional inequality
+\[
+             x_{ij}+x_{ik}+x_{jk}\le 2 .
+\]
+This is the classical metric polytope, also called the
+semimetric polytope~\cite{DL97}. Allowing zero distances
+between distinct points makes it closed and does not change
+its volume. The bound \(x_{ij}\le1\) is already implied by the
+triangle and perimeter inequalities when \(n\ge3\).
+Let \(V_n=\vol(\MET_n)\), with the ordinary Lebesgue measure
+of its edge coordinates. All logarithms are natural.
+
+Aaron Roth asked for volume bounds for this exact body on
+January 20, 2011~\cite{Roth11}. Exact volumes for small \(n\) were
+known~\cite{DDF96}; the formula for the \emph{rooted} polytope
+in~\cite[Theorem~27.2.2]{DL97} does not give the full volume.
+More recently, Avis, Devroye, and Deza~\cite[Corollary~5.5]{ADD26}
+established the existence of the normalized logarithmic rate
+and bounded it between \(0.7027\) and \(\log 3\). They explicitly
+asked for its value in their Open Problem~1. The theorem below
+determines that value and also gives the scale of the next
+term. It addresses the volume question, not the separate
+question about covering numbers mentioned in~\cite{Roth11}.
+
+\begin{samepage}
+\begin{theorem}[Volume and exponential rate]\label{thm:volume}
+There is an absolute constant \(C>0\) such that, as \(n\to\infty\),
+\begin{equation}\label{eq:main}
+ \left(\frac29-o(1)\right)n^{3/2}
+    \le \log V_n+N_n\log 3
+    \le C n^{3/2}.
+\end{equation}
+In particular,
+\(\lim_{n\to\infty}-\log V_n/N_n=\log 3\).
+\end{theorem}
+\end{samepage}
+
+The central box \([1/3,2/3]^{E_n}\) is feasible: the sum of any
+two sides is at least \(2/3\), and the sum of all three is at
+most \(2\). This explains the baseline \(3^{-N_n}\). The
+point of~\eqref{eq:main} is that the entire polytope is only a
+subexponential factor larger on the \(n^2\) scale, and that this factor has a
+logarithm of order \(n^{3/2}\). The coefficient \(2/9\) is a
+lower bound on the correction, not a claim that the normalized
+correction converges or that its limit equals \(2/9\).
+
+Kozma, Meyerovitch, Peled, and Samotij~\cite{KMPS24} study
+a different constraint: an upper bound on the \emph{diameter}
+without a bound on each triangle perimeter. After rescaling
+their diameter bound from \(2\) to \(1\), their volume is
+\(2^{-N_n}\exp(O(n^{3/2}))\). Thus the ratio between the perimeter
+body and the diameter-one body is
+\((2/3)^{N_n}\exp(O(n^{3/2}))\).
+For the upper bound in Theorem~\ref{thm:volume}, I adapt their
+entropy argument using their general theorem about independent
+coordinates near a convex body. The geometry on a single
+triangle changes when the fourth, perimeter inequality is
+imposed.
+
+The same distinction matters for finite distances. For an
+integer \(Q\ge0\), let \(Z_{n,Q}\) count all assignments of a label
+in \(\{0,\ldots,Q\}\) to each edge of \(K_n\), subject to the
+triangle inequalities and the perimeter bound \(2Q\).
+
+\begin{theorem}[Fixed-grid counting rate]\label{thm:lattice}
+For each fixed integer \(Q\ge0\),
+\begin{equation}\label{eq:grid-rate}
+    \lim_{n\to\infty} Z_{n,Q}^{\,1/N_n}
+       =\left\lfloor \frac Q3\right\rfloor+1 .
+\end{equation}
+\end{theorem}
+
+This is a count of labeled semimetric tables and includes zero
+labels. The limit keeps \(Q\) fixed; it does not exchange the
+large-\(n\) limit with a mesh-to-zero limit.
+
+\section{The largest coordinate box}\label{sec:box}
+
+It is useful to work on one triangle with a general scale
+\(Q\ge0\) and a perimeter bound \(2Q\). A box
+\(\prod_{i=1}^{3}[a_i,b_i]\subseteq[0,Q]^3\)
+is entirely feasible if and only if
+\begin{equation}\label{eq:corners}
+ b_i\le a_j+a_k\quad(\{i,j,k\}=\{1,2,3\}),\qquad
+ b_1+b_2+b_3\le 2Q .
+\end{equation}
+Indeed, a triangle inequality is hardest at the corner with
+its long side at the upper endpoint and the other sides at
+their lower endpoints. The perimeter is largest at the corner
+with all three upper endpoints.
+
+Let \(A=\sum_i a_i\), \(B=\sum_i b_i\), and \(w_i=b_i-a_i\).
+Adding the three triangle inequalities from~\eqref{eq:corners}
+gives \(B\le2A\). Thus
+\begin{equation}\label{eq:width}
+       \sum_i w_i=B-A\le B/2\le Q .
+\end{equation}
+If equality holds in~\eqref{eq:width}, then \(A=Q\), \(B=2Q\),
+and all three triangle-corner inequalities are tight: their
+nonnegative slacks sum to zero. Consequently
+\begin{equation}\label{eq:centers}
+                 a_i+b_i=Q\qquad(i=1,2,3).
+\end{equation}
+
+\begin{lemma}\label{lem:box}
+The unique largest axis-parallel box in \(\MET_n\), \(n\ge3\),
+is \([1/3,2/3]^{E_n}\); its volume is \(3^{-N_n}\).
+\end{lemma}
+
+\begin{proof}
+Sum~\eqref{eq:width} with \(Q=1\) over all triples of vertices.
+Each edge width appears \(n-2\) times, so the mean edge width
+is at most \(1/3\). The arithmetic--geometric mean inequality
+bounds the product of the widths by \(3^{-N_n}\). If equality
+holds, every width is \(1/3\). Then every triple attains
+equality in~\eqref{eq:width}, so the endpoints of every edge
+sum to \(1\) by~\eqref{eq:centers}. Hence the box is
+\([1/3,2/3]^{E_n}\), which is feasible.
+\end{proof}
+
+\section{Upper bound by conditional entropy}\label{sec:upper}
+
+For a continuous vector \(X\), write \(H(X)\) for differential
+entropy. In Section~\ref{sec:count}, the same notation denotes
+Shannon entropy of a finite random variable. The chain rule
+and the mutual information identities used for conditional
+laws hold in both settings.
+
+First consider a random edge table \(X=(X_e)_{e\in E_n}\) whose
+law is invariant under all permutations of the vertices and
+which satisfies the required inequalities. For
+\(0\le j\le n-1\), let \(\F_j\) be the information from all
+edges touching at least one of the last \(j\) vertices. For
+\(0\le j\le n-2\) put \(a_j=H(X_{12}\mid\F_j)\). The
+\(a_j\) are nonincreasing. Exposing one more vertex reveals
+\(n-j-1\) additional edges; their conditional entropies are
+all \(a_j\) by symmetry before that vertex is exposed.
+The chain rule and conditional subadditivity give
+\begin{equation}\label{eq:chain}
+                 H(X)\le \sum_{j=0}^{n-2}(n-j-1)a_j .
+\end{equation}
+
+I next bound how often the conditional edge marginals violate
+a triangle if sampled independently. Assume that \(j\le n-3\).
+Fix a triangle on three unexposed vertices and write \(Y_1,Y_2,Y_3\)
+for its edges. For any revealed value of \(\F_j\), let \(\mu\)
+be the conditional joint law of these edges and \(\nu\) the
+product of its three marginals. Let \(\delta\) be the probability
+under \(\nu\) of falling outside the feasible triangle region.
+Then
+\begin{equation}\label{eq:product-violation}
+                     \E\,\delta\le 2(a_j-a_{j+1}).
+\end{equation}
+To see this, condition on the revealed value and let \(T\) be
+the feasible triangle region. The law \(\mu\) is supported on
+\(T\), so
+\[
+             \KL(\mu\|\nu)\ge -\log \nu(T)\ge\delta .
+\]
+The first inequality follows by replacing \(\nu\) by its
+normalization on \(T\) and using nonnegativity of relative
+entropy, and the second uses \(\nu(T)=1-\delta\). The total correlation \(\KL(\mu\|\nu)\) equals
+\(I(Y_1;(Y_2,Y_3))+I(Y_2;Y_3)\). The second term is at most
+\(I(Y_2;(Y_1,Y_3))\). Averaged over the revealed data, each of
+the resulting terms is at most \(a_j-a_{j+1}\). In fact,
+learning the two other edges reveals less information than
+exposing the entire opposite vertex; the entropy of the edge
+left unrevealed is \(a_{j+1}\) in that latter conditioning
+by symmetry. This gives~\eqref{eq:product-violation}.
+
+Now take \(X\) uniform on \(\MET_n\), so \(H(X)=\log V_n\).
+All joint marginals have bounded densities by integration over
+fibres of the unit cube. The full joint density is
+\(1/V_n\) on the polytope, and the volumes of the fibres are
+at most \(1\). Hence for almost every revealed value its
+conditional edge marginals also have bounded densities, by
+division by the positive density of that value.
+All the averaged conditional entropies used above are finite,
+since every joint marginal is bounded and compactly supported.
+
+Use the product-entropy theorem of Kozma, Meyerovitch, Peled,
+and Samotij~\cite[Theorem~3.1]{KMPS24}: for independent
+bounded-density random variables in \([0,1]\) whose product
+law is outside a fixed three-dimensional compact convex body
+\(T\) with probability \(\delta\), the sum of their entropies
+is at most \(\log B_T+C_T\delta^{1/3}\). Here \(T\) must have
+nonempty interior, and \(B_T\) is the largest volume of an
+axis-parallel box in \(T\). Apply this result for each revealed
+value to the product law \(\nu\) on the three edges.
+For \(T=\MET_3\), Lemma~\ref{lem:box} gives \(B_T=1/27\).
+Averaging and applying Jensen's inequality to
+\(\delta^{1/3}\), then using~\eqref{eq:product-violation},
+gives, with \(h_j=a_j+\log3\),
+\begin{equation}\label{eq:recurrence}
+             h_j\le K(h_j-h_{j+1})^{1/3}
+                \qquad(0\le j\le n-3)
+\end{equation}
+for an absolute \(K>0\).
+
+If \(h_j\ge h_{j+1}>0\), then~\eqref{eq:recurrence} yields
+\[
+ \frac1{h_{j+1}^2}-\frac1{h_j^2}
+       \ge \frac{2(h_j-h_{j+1})}{h_j^3}
+       \ge \frac2{K^3}.
+\]
+The first inequality follows by factoring the difference of
+squares and using \(h_{j+1}\le h_j\). After \(h_j\) first becomes
+nonpositive, it stays nonpositive. As \(h_0\le\log3\) (since \(X_{12}\in[0,1]\) has \(a_0\le0\)), it follows
+that \(\max(h_j,0)=O((j+1)^{-1/2})\) uniformly in \(n\).
+The sum of the weights in~\eqref{eq:chain} is \(N_n\), so
+\[
+ \log V_n+N_n\log3
+ \le \sum_{j=0}^{n-2}(n-j-1)h_j
+ \le Cn^{3/2}.
+\]
+This proves the upper bound in Theorem~\ref{thm:volume}.
+
+\section{Lower bound from an enlarged box}\label{sec:lower}
+
+Choose each edge independently and uniformly from
+\([1/3-\eta,2/3+\eta]\), where \(0<\eta\le1/3\).
+Its length is \(L=1/3+2\eta\). For a given triangle, a violation
+at any of the four corners in~\eqref{eq:corners} is a simplex
+of volume \((3\eta)^3/6\). For example, at the corner with
+\(x\) large and \(y,z\) small, the excess of \(x-y-z\) is
+\(3\eta\). The three inward displacements are nonnegative and
+their sum must be less than \(3\eta\) for a violation. This
+simplex is not clipped by the other sides of the box since
+\(3\eta\le L\). The all-upper corner gives the same excess
+for the perimeter constraint.
+
+The four violations are disjoint. Two long-side violations
+would force the remaining side to be negative. A long-side
+violation and a perimeter violation would force that long
+side to exceed \(1\). Neither is possible in the sampling
+box. The probability of a bad triangle is therefore
+\begin{equation}\label{eq:bad}
+                       p=\frac{18\eta^3}{L^3}.
+\end{equation}
+A triangle event is independent of every collection of
+events that do not share an edge with it. Its dependency
+degree is \(D=3(n-3)\).
+
+Use the quantitative symmetric Lov\'asz local lemma
+\cite{EL75}, in the form given in~\cite[\S4.2]{KMPS24}:
+if \(p\le u(1-u)^D\) with \(0<u<1\), the probability of avoiding
+all bad events is at least \((1-u)^{\binom n3}\).
+Take \(\eta=a/\sqrt n\) with \(a>0\) fixed. For sufficiently
+large \(n\), \(Dp\le1/4\) and the choice
+\(u=p/(1-2Dp)\) has \(Du\le2Dp\). Bernoulli's inequality then
+gives \(u(1-u)^D\ge u(1-Du)\ge p\).
+It follows that
+\[
+           V_n\ge L^{N_n}(1-u)^{\binom n3}.
+\]
+Using \(u=486a^3 n^{-3/2}+O(n^{-2})\) and
+\(\log(3L)=\log(1+6a/\sqrt n)\), this implies
+\begin{equation}\label{eq:lower-coeff}
+   \log V_n+N_n\log 3
+   \ge (3a-81a^3)n^{3/2}-O(n).
+\end{equation}
+Here \(a\) is fixed when taking the limit.
+The expression \(3a-81a^3\) is largest at \(a=1/9\) for
+\(a\ge0\), with value \(2/9\). Equivalently,
+\[
+   \frac29-(3a-81a^3)=81(a-1/9)^2(a+2/9)\ge0 .
+\]
+This proves the lower bound in Theorem~\ref{thm:volume}.
+
+\section{Safe palettes on an integer grid}\label{sec:palettes}
+
+Let \(Q\ge0\) be an integer and put \(m=\lfloor Q/3\rfloor\).
+A point palette assigns a nonempty set
+\(P_e\subseteq\{0,\ldots,Q\}\) to each edge \(e\in E_n\).
+It is \emph{safe} if every table obtained by making the
+choices independently satisfies the triangle inequalities
+and the bound \(2Q\) on each perimeter. A full-cell palette
+instead assigns sets of unit intervals \([k,k+1]\), with
+\(k=0,\ldots,Q-1\). It is safe if all points of the product
+of their unions satisfy the same inequalities.
+
+In either case take the smallest enclosing interval
+\([a_e,b_e]\), with integer endpoints, and let \(w_e=b_e-a_e\).
+Because each constraint has its extremum at one of the
+corners in~\eqref{eq:corners}, safety of the palette is
+equivalent to safety of these enclosing intervals.
+The number of point labels is at most \(w_e+1\); the number
+of full unit cells is at most \(w_e\).
+In particular, applying~\eqref{eq:width} and the
+arithmetic--geometric mean inequality to the whole graph
+gives the bounds \((Q/3+1)^{N_n}\) and \((Q/3)^{N_n}\),
+respectively. When \(3\) divides \(Q\), the common interval
+\([m,2m]\) attains these bounds (for full cells, if \(m\ge1\)).
+For other residues the integer geometry sharpens the rate.
+
+\begin{proposition}[Finite palette bounds]\label{prop:palettes}
+Let \(n\ge3\), \(Q\ge0\), and \(k=\lfloor n/2\rfloor\).
+Every safe point palette satisfies
+\begin{equation}\label{eq:palette-point}
+    \prod_{e\in E_n}|P_e|
+       \le (m+1)^{N_n-k}(Q+1)^k
+       \le (m+1)^{N_n}3^k .
+\end{equation}
+For safe full-cell palettes with a nonempty set on each edge,
+\(Q\ge3\) is necessary, and their product of cardinalities
+is at most \(m^{N_n-k}Q^k\).
+The common interval \([m,2m]\) gives the lower products
+\((m+1)^{N_n}\) and \(m^{N_n}\), respectively.
+\end{proposition}
+
+\begin{proof}
+Write \(Q=3m+r\), \(0\le r\le2\). On a triangle with two
+widths \(m+s,m+t\) for positive integers \(s,t\),
+the third width satisfies
+\[
+                        w\le m-\max(s,t).
+\]
+Indeed, \eqref{eq:width} gives \(w\le m+r-s-t\), which is
+sufficient if \(r\le1\) or \(\min(s,t)\ge2\). In the remaining
+case \(r=2,\ \min(s,t)=1\), the only potentially larger
+integer width would give equality in~\eqref{eq:width}.
+But~\eqref{eq:centers} then forces every width to be congruent
+to \(Q\) modulo \(2\). The width \(m+1\) has the wrong parity
+because \(Q-(m+1)=2m+1\) is odd. This proves the claimed bound.
+
+At each positive integer level \(t\), let \(H_t\) be the graph
+whose edges are the widths at least \(m+t\), and let \(h_t\)
+be its number of edges. Let \(d_t\) count the edges of \(K_n\)
+with width at most \(m-t\). The preceding observation implies
+that \(H_t\) is triangle-free, and every pair of vertices joined
+by a path of length two in \(H_t\) contributes to \(d_t\).
+
+For clarity, the following elementary count is useful.
+In a graph take any edge \(uv\) and delete its two endpoints.
+The edge count drops by \(d(u)+d(v)-1\), where \(d(\cdot)\)
+denotes degree in that graph. The count of distinct unordered
+pairs with a common neighbor drops by at least
+\(d(u)+d(v)-2\): these include \(v\) paired with each other
+neighbor of \(u\), and \(u\) paired with each other neighbor
+of \(v\). The two families are disjoint, and none of these
+pairs survives deletion. Repeating until no edges remain takes
+at most \(k\) deletions. Thus a graph with \(h_t\) edges has
+at least \(h_t-k\) distinct pairs with a common neighbor.
+Applied to \(H_t\), this proves \(h_t\le d_t+k\).
+
+To count widths, take \(\xi=1\) for points or \(\xi=0\) for
+cells, and set \(b=m+\xi\). If a cell palette is nonempty
+on every edge, every width is at least \(1\);~\eqref{eq:width}
+then gives \(Q\ge3\). Thus in either case \(b>0\) and all
+\(w_e+\xi\) are positive. Relative to the baseline \(b\),
+the gain at level \(t\) is
+\(G_t=(b+t)/(b+t-1)\) for each width at least \(m+t\).
+For a width at most \(m-t\), the loss factor at level \(t\)
+is \(L_t=(b-t+1)/(b-t)\). Wherever a deficit occurs the
+denominator is positive and \(L_t\ge G_t\).
+Consequently the net multiplier at a level is at most
+\(G_t^k\), since \(G_t^{h_t}\le L_t^{d_t}G_t^k\) (with no
+loss factor needed if \(d_t=0\)). Multiplying and telescoping,
+\[
+       \prod_e(w_e+\xi)\le
+           b^{N_n}\left(\prod_{t=1}^{Q-m}G_t\right)^k
+        =  b^{N_n-k}(Q+\xi)^k .
+\]
+This proves both upper bounds since \((Q+1)/(m+1)\le3\).
+The lower bounds follow by taking the common interval
+\([m,2m]\) on every edge; it is safe because \(3m\le Q\).
+\end{proof}
+
+For example, when \(Q=2\), a matching can carry all three
+point labels on each of its edges while every other edge has
+the single label \(1\). Any triangle uses at most one matching
+edge, so this palette is safe and attains \(3^{\lfloor n/2\rfloor}\).
+This illustrates why the statement of
+Proposition~\ref{prop:palettes} has room for a factor that is
+exponential in \(n\), even though the rate per edge is one
+in this case.
+
+\section{Counting all fixed-grid tables}\label{sec:count}
+
+The palette bound controls a product from which every choice
+is feasible. Theorem~\ref{thm:lattice} counts all feasible
+tables, whether or not they belong to the same product.
+To pass from one statement to the other, I use the conditional
+triangle bound~\eqref{eq:product-violation} and trim the
+conditional marginals on a fixed block of vertices.
+The absence of a perimeter constraint in the finite
+diameter problem of Mubayi and Terry~\cite{MT15} leads to a
+different rate formula.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lattice}]
+The all-edge palette of integer labels in \([m,2m]\) gives
+\(Z_{n,Q}\ge(m+1)^{N_n}\). For the reverse bound, take \(X\)
+uniform among the \(Z_{n,Q}\) feasible tables, so now
+\(H(X)=\log Z_{n,Q}\) is Shannon entropy. Use the same
+\(\F_j,a_j\) as in Section~\ref{sec:upper}. Fix \(t\ge3\),
+and when \(j\le n-t\) consider a fixed block of \(t\)
+unexposed vertices. Conditional on the revealed values, let
+\(\delta\) be the largest of the conditional product
+violation probabilities of its triangles. The maximum is
+at most the sum, so \eqref{eq:product-violation} gives
+\begin{equation}\label{eq:max-delta}
+        \E\,\delta\le 2\binom t3 (a_j-a_{j+1}).
+\end{equation}
+
+For this revealed value, retain on each edge the labels of
+conditional marginal probability greater than \(2\delta^{1/3}\).
+For sufficiently small \(\delta\), all these palettes are
+nonempty: at most \(2(Q+1)\delta^{1/3}<1/2\) of the marginal
+probability was discarded. If \(\delta=0\), keep the positive
+atoms. The retained palettes form a safe product, since a
+forbidden triple of retained atoms would have product
+probability strictly larger than \(\delta\), contrary to its
+definition.
+
+If the discarded probability is \(\theta\), partitioning a
+marginal into its retained and discarded labels bounds its
+entropy by \(\log|P_e|+h_2(\theta)+\theta\log(Q+1)\).
+Here \(h_2\) is the binary entropy. Since
+\(h_2(\theta)=O(\theta^{3/4})\) for \(0\le\theta\le1/2\), the
+last two terms together are \(O_Q(\delta^{1/4})\).
+For \(\delta\) above the small threshold used in trimming,
+the trivial marginal entropy bound \(\log(Q+1)\) supplies
+the same estimate after increasing the error constant.
+Thus the expected sum of the marginal entropies of the
+block is at most the logarithm of the palette product
+bound~\eqref{eq:palette-point}, plus
+\(C_Q\binom t2 \E(\delta^{1/4})\).
+Dividing by \(\binom t2\), using symmetry, Jensen's
+inequality, and~\eqref{eq:max-delta}, I obtain
+\begin{equation}\label{eq:discrete-rec}
+ a_j\le \log(m+1)+\frac{\log3}{t-1}
+            +K_{Q,t}(a_j-a_{j+1})^{1/4}
+            \qquad(0\le j\le n-t).
+\end{equation}
+
+Put \(b_t=\log(m+1)+\log3/(t-1)\) and
+let \(u_j=a_j-b_t\). When \(u_j\ge u_{j+1}>0\),
+inequality~\eqref{eq:discrete-rec} gives
+\[
+ u_{j+1}^{-3}-u_j^{-3}
+ \ge \frac{3(u_j-u_{j+1})}{u_j^4}
+ \ge \frac{3}{K_{Q,t}^4}.
+\]
+As before, the nonpositive part can be ignored in an upper
+bound. Hence \(\max(u_j,0)=O_{Q,t}((j+1)^{-1/3})\)
+for \(j\le n-t\). The later terms of~\eqref{eq:chain} have
+total weight \(O(t^2)\), and \(a_j\le\log(Q+1)\).
+It follows that
+\[
+                \log Z_{n,Q}\le N_n b_t+O_{Q,t}(n^{5/3}).
+\]
+Divide by \(N_n\), let \(n\to\infty\) with \(t\) fixed, and
+then let \(t\to\infty\). This proves the matching upper rate
+and finishes the proof.
+\end{proof}
+
+\section*{Formal companion}
+The accompanying Lean certificate checks the corner criterion,
+the maximal-box bound and equality case on one triangle, the
+single-triangle bounds for point labels and full cells, and
+the disjointness of the violating corner patterns. It also
+checks algebra used for the lower coefficient and recurrence.
+The complete-graph palette argument, entropy and volume
+estimates, local-lemma application, and asymptotic theorems
+are not part of the certificate.
+
+\section*{AI Usage Declaration}
+I used GPT 6.3 Astra for literature
+exploration, developing and checking the proofs, preparing the
+formal companion, and drafting the exposition. Gemini 4 Neon
+reviewed the manuscript and edited the exposition.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}
